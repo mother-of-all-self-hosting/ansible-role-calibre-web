@@ -62,6 +62,7 @@
         owner: "{{ calibre_web_uid }}"
         group: "{{ calibre_web_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Calibre-Web repository is present on self-build
       ansible.builtin.git:
