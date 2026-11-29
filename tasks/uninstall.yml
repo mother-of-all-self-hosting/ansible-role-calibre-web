@@ -67,7 +67,7 @@
           community.docker.docker_network:
             name: "{{ calibre_web_container_network }}"
             state: absent
-          register: calibre_web_network_deletion_result
+          register: calibre_web_network_deletion_result_ansible_module
 
         - name: Ensure Calibre-Web container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -75,9 +75,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ calibre_web_container_network }}
-          register: calibre_web_network_deletion_result
-          changed_when: calibre_web_container_network in calibre_web_network_deletion_result.stdout
-          failed_when: calibre_web_network_deletion_result.rc != 0 and 'not found' not in calibre_web_network_deletion_result.stderr
+          register: calibre_web_network_deletion_result_command
+          changed_when: calibre_web_container_network in calibre_web_network_deletion_result_command.stdout
+          failed_when: calibre_web_network_deletion_result_command.rc != 0 and 'not found' not in calibre_web_network_deletion_result_command.stderr
 
 - name: Check existence of Calibre-Web internal database and config path
   ansible.builtin.stat:
