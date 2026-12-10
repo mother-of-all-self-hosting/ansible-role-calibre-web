@@ -27,6 +27,12 @@
     - calibre_web_uid
     - calibre_web_gid
 
+- name: Fail if Calibre-Web architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ calibre_web_architecture }}`) which is not currently supported.
+  when: "calibre_web_architecture not in ['amd64', 'arm64']"
+
 - name: Run if Traefik is enabled
   when: calibre_web_container_labels_traefik_enabled | bool
   block:

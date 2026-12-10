@@ -17,6 +17,8 @@ calibre_web_books_path: "{{ calibre_web_base_path }}/books"
 # renovate: datasource=docker depName=ghcr.io/linuxserver/calibre-web versioning=semver
 calibre_web_version: 0.6.27
 
+calibre_web_architecture: amd64
+
 calibre_web_uid: ""
 calibre_web_gid: ""
 
@@ -44,6 +46,7 @@ calibre_web_container_image_self_build_name: "linuxserver/calibre-web:{{ calibre
 calibre_web_container_image_self_build_repo: "https://github.com/linuxserver/docker-calibre-web.git"
 calibre_web_container_image_self_build_repo_version: "master"
 calibre_web_container_image_self_build_src_files_path: "{{ calibre_web_base_path }}/docker-src"
+calibre_web_container_image_self_build_dockerfile: "{{ 'Dockerfile' if calibre_web_architecture == 'amd64' else 'Dockerfile.aarch64' }}"  # arm32 is not supported
 
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 calibre_web_container_network: "{{ calibre_web_identifier }}"
