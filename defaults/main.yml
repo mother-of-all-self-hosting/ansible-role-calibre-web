@@ -235,7 +235,7 @@ calibre_web_container_cleanup_command: |
   exit 1
 
 # Specify the timezone
-calibre_web_environment_variables_tz: Etc/UTC
+calibre_web_environment_variables_tz: UTC
 
 # Controls the `cw_booksfolder` environment variable
 calibre_web_environment_variables_cw_booksfolder: /books
