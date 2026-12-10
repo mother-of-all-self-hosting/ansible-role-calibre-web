@@ -25,11 +25,11 @@
     # here rather than read back out of the inventory, so that a verify run
     # compares the running container against something stated, not against
     # whatever the scenario happens to say at the time.
-    calibre_web_expected_uid: 1717
-    calibre_web_expected_gid: 1717
-    calibre_web_expected_hostname: calibre-web.molecule.local
-    calibre_web_expected_timezone: Asia/Tokyo
-    calibre_web_expected_timezone_abbreviation: JST
+    calibre_web_verify_uid: 1717
+    calibre_web_verify_gid: 1717
+    calibre_web_verify_hostname: calibre-web.molecule.local
+    calibre_web_verify_timezone: Asia/Tokyo
+    calibre_web_verify_timezone_abbreviation: JST
 
     calibre_web_verify_units:
       - calibre-web.service
@@ -158,8 +158,8 @@
         - name: Assert that the role's uid and gid reached the container
           ansible.builtin.assert:
             that:
-              - ('PUID=' ~ calibre_web_expected_uid) in calibre_web_container.Config.Env
-              - ('PGID=' ~ calibre_web_expected_gid) in calibre_web_container.Config.Env
+              - ('PUID=' ~ calibre_web_verify_uid) in calibre_web_container.Config.Env
+              - ('PGID=' ~ calibre_web_verify_gid) in calibre_web_container.Config.Env
             fail_msg: >-
               The container runs
               with {{ calibre_web_container.Config.Env | select('match', 'P[UG]ID=') | list }}
@@ -168,9 +168,9 @@
         - name: Assert that the role's timezone reached the container environment
           ansible.builtin.assert:
             that:
-              - ('TZ=' ~ calibre_web_expected_timezone) in calibre_web_container.Config.Env
-            fail_msg: "templates/env.j2 did not put TZ={{ calibre_web_expected_timezone }} on the container"
-            success_msg: "The container environment carries TZ={{ calibre_web_expected_timezone }}"
+              - ('TZ=' ~ calibre_web_verify_timezone) in calibre_web_container.Config.Env
+            fail_msg: "templates/env.j2 did not put TZ={{ calibre_web_verify_timezone }} on the container"
+            success_msg: "The container environment carries TZ={{ calibre_web_verify_timezone }}"
 
         - name: Assert that the container image is the pinned version
           when: "not calibre_web_container_image_self_build | bool"
@@ -192,7 +192,7 @@
               - calibre_web_container.Config.Labels['traefik.enable'] == 'true'
               - calibre_web_container.Config.Labels['traefik.http.services.calibre-web.loadbalancer.server.port'] == '8083'
             fail_msg: "The Traefik labels are not what templates/labels.j2 should have produced: {{ calibre_web_container.Config.Labels }}"
-            success_msg: "The Traefik labels route {{ calibre_web_expected_hostname }} to port 8083"
+            success_msg: "The Traefik labels route {{ calibre_web_verify_hostname }} to port 8083"
 
         - name: Assert that the additional labels and extra arguments reached the container
           ansible.builtin.assert:
@@ -220,12 +220,12 @@
         - name: Assert that the Calibre-Web process runs in the role's timezone, as the root user
           ansible.builtin.assert:
             that:
-              - calibre_web_process_identity.stdout_lines[0] == calibre_web_expected_timezone_abbreviation
+              - calibre_web_process_identity.stdout_lines[0] == calibre_web_verify_timezone_abbreviation
               - calibre_web_process_identity.stdout_lines[1] == "0"
               - calibre_web_process_identity.stdout_lines[2] == "0"
             fail_msg: >-
               The container reports zone/uid/gid {{ calibre_web_process_identity.stdout_lines }},
-              expected [{{ calibre_web_expected_timezone_abbreviation }},
+              expected [{{ calibre_web_verify_timezone_abbreviation }},
               0, 0]
             success_msg: >-
               The Calibre-Web process runs in {{ calibre_web_process_identity.stdout_lines[0] }}
